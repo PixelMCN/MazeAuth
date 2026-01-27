@@ -1,0 +1,81 @@
+# MazeAuth Configuration
+config-version: 1
+
+# Where should the messages be displayed?
+# Options: TITLE, ACTIONBAR, CHAT, BOTH
+display-mode: TITLE
+
+# --- STORAGE SETTINGS ---
+storage:
+  # Type Options:
+  #   SQLITE   - Simple, file-based (Default).
+  #   MYSQL    - (EXPERIMENTAL) External MySQL database.
+  #   MARIADB  - (EXPERIMENTAL) External MariaDB database.
+  #   REDIS    - (EXPERIMENTAL) High-performance In-Memory Key-Value store.
+  type: SQLITE
+
+  # Connection settings for MySQL / MariaDB / Redis
+  host: "localhost"
+  port: 3306         # Default MySQL/MariaDB: 3306, Redis: 6379
+  database: "mazeauth" # Not used for Redis
+  username: "root"   # Redis: ACL username (optional)
+  password: ""
+  ssl: false         # Use SSL for SQL connections?
+
+  # HikariCP Pool Settings (SQL Only)
+  pool-size: 10
+
+# Session Management
+sessions:
+  enabled: true
+  clear-on-logout: true
+  timeout-minutes: 60
+
+messages:
+  title:
+    login-header: "<red>Authentication Required"
+    login-footer: "<yellow>Please /login <password>"
+    register-header: "<aqua>Welcome!"
+    register-footer: "<green>Please /register <pass> <pass>"
+
+  join:
+    login-needed: "<red>You are not logged in! Use <yellow>/login <password>"
+    register-needed: "<aqua>Welcome! Please create an account using <green>/register <pass> <pass>"
+    bedrock-auto-login: "<green>Auto-logged in via Floodgate."
+
+  error:
+    not-player: "<red>This command is only for players."
+    no-permission: "<red>You do not have permission to use this command."
+    not-authenticated: "<red>You must be logged in to do that!"
+    not-registered: "<red>You are not registered. Please use /register."
+    already-logged-in: "<red>You are already logged in."
+    already-registered: "<red>You are already registered."
+    incorrect-password: "<red>Incorrect password."
+    password-mismatch: "<red>Passwords do not match."
+    player-not-found: "<red>Player not found."
+    never-logged-in: "<red>This player has never logged in."
+    session-expired: "<yellow>Your session has expired. Please login again."
+
+  usage:
+    register: "<red>Usage: /register <password> <confirmPassword>"
+    login: "<red>Usage: /login <password>"
+    changepassword: "<red>Usage: /changepassword <oldPassword> <newPassword>"
+    unregister: "<red>Usage: /unregister <password>"
+    admin-unregister: "<red>Usage: /mazeauth unregister <player>"
+    admin-register: "<red>Usage: /mazeauth register <player> <password>"
+    admin-cp: "<red>Usage: /mazeauth cp <player> <newPassword>"
+    admin-lastlogin: "<red>Usage: /mazeauth lastlogin <player>"
+
+  success:
+    register: "<green>Registration successful! You are now logged in."
+    login: "<green>Logged in successfully."
+    session-resumed: "<green>Session resumed (Verified IP)."
+    logout: "<green>Logged out successfully."
+    password-changed: "<green>Password changed successfully."
+    account-deleted: "<red>Your account has been deleted."
+    config-reloaded: "<green>MazeAuth configuration reloaded."
+    admin-unregistered: "<green>Unregistered account for: <yellow><player>"
+    admin-registered: "<green>Registered account for: <yellow><player>"
+    admin-pw-changed: "<green>Changed password for: <yellow><player>"
+    admin-last-login: "<yellow>Last login of <white><player><yellow>: <aqua><date>"
+    admin-kicked: "<red>Your account was deleted by an admin."

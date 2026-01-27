@@ -1,0 +1,38 @@
+name: MazeAuth
+version: ${version}
+main: in.pixelmcn.mazeauth.MazeAuth
+api-version: '1.21'
+authors: [PixelMCN]
+softdepend: [Floodgate]
+
+commands:
+  register:
+    description: Register a new account
+    usage: /<command> <password> <confirmPassword>
+    aliases: [reg]
+  login:
+    description: Login to your account
+    usage: /<command> <password>
+    aliases: [l, log]
+  logout:
+    description: Logout of your session
+    usage: /<command>
+    aliases: [logoff]
+  changepassword:
+    description: Change your password
+    usage: /<command> <oldPassword> <newPassword>
+    aliases: [changepass, passwd]
+  unregister:
+    description: Delete your account
+    usage: /<command> <password>
+    aliases: [unreg]
+  mazeauth:
+    description: Admin commands for MazeAuth
+    permission: mazeauth.admin
+    usage: /<command> [reload|version|lastlogin]
+    aliases: [mauth, madmin]
+
+permissions:
+  mazeauth.admin:
+    description: Allows access to admin commands
+    default: op
